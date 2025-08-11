@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Part Five - Troubleshooting - CKA-Studyguide</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Part Five - Troubleshooting";
+        var mkdocs_page_input_path = "lab-guide/05-troubleshooting.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CKA-Studyguide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Revision Topics</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../revision-topics/01-architcture-installation-configuration/">Part One - Architecture, Installation and Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../revision-topics/02-workloads-and-scheduling/">Part Two - Workloads & Scheduling</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../revision-topics/03-services-and-networking/">Part Three - Services & Networking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../revision-topics/04-storage/">Part Four - Storage</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../revision-topics/05-troubleshooting/">Part Five - Troubleshooting</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Lab Guide</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../00-general-advice/">Part Zero - General Advice</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01-architcture-installation-configuration/">Part One - Architecture, Installation and Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02-workloads-and-scheduling/">Part Two - Workloads & Scheduling</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03-services-and-networking/">Part Three - Services & Networking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04-storage/">Part Four - Storage</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Part Five - Troubleshooting</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#exercise-0-setup">Exercise 0 - Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#exercise-1-evaluate-cluster-and-node-logging">Exercise 1 - Evaluate cluster and node logging</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#exercise-2-understand-how-to-monitor-applications">Exercise 2 - Understand how to monitor applications</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#exercise-3-troubleshoot-application-failure">Exercise 3 - Troubleshoot application failure</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#exercise-4-troubleshoot-networking">Exercise 4 - Troubleshoot networking</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CKA-Studyguide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Lab Guide</li>
+      <li class="breadcrumb-item active">Part Five - Troubleshooting</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="lab-exercises-for-troubleshooting">Lab Exercises for Troubleshooting</h1>
+<h2 id="exercise-0-setup">Exercise 0 - Setup</h2>
+<ul>
+<li>Prepare a cluster (Single node, kubeadm, k3s, etc)</li>
+<li>Open browser tabs to <a href="https://kubernetes.io/docs/">Kubernetes Documentation</a>, <a href="https://github.com/kubernetes/">Kubernetes GitHub</a> and <a href="https://kubernetes.io/blog/">Kubernetes Blog</a> (these are permitted as per <a href="https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed#certified-kubernetes-administrator-cka-and-cerified-kubernetes-application-developer-ckad">the current guidelines</a>)</li>
+<li>Ensure your etcd nodes have <code>etcdctl</code> installed</li>
+</ul>
+<h2 id="exercise-1-evaluate-cluster-and-node-logging">Exercise 1 - Evaluate cluster and node logging</h2>
+<ol>
+<li>For your cluster type, determine how to acquire logs for your master nodes. They could be in the form of:<ol>
+<li>Services</li>
+<li>Static Pods</li>
+<li>Kubernetes Pods</li>
+</ol>
+</li>
+<li>Using <code>kubectl</code> get a list of <code>events</code> from your cluster</li>
+<li>Using <code>etcdctl</code> determine the health of the etcd cluster</li>
+</ol>
+<details class="answer">
+<summary>Answer</summary>
+<ol>
+<li>1 Is dependent on how the cluster was made and potentially which OS's were used. For example, if K8S components manifest as Kubernetes Pods:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;podname&gt;<span class="w"> </span>&lt;namespace&gt;
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>etcdctl<span class="w"> </span>--write-out<span class="o">=</span>table<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>endpoint<span class="w"> </span>status
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+<span class="p">|</span><span class="w">        </span>ENDPOINT<span class="w">        </span><span class="p">|</span><span class="w">        </span>ID<span class="w">        </span><span class="p">|</span><span class="w"> </span>VERSION<span class="w"> </span><span class="p">|</span><span class="w"> </span>DB<span class="w"> </span>SIZE<span class="w"> </span><span class="p">|</span><span class="w"> </span>IS<span class="w"> </span>LEADER<span class="w"> </span><span class="p">|</span><span class="w"> </span>IS<span class="w"> </span>LEARNER<span class="w"> </span><span class="p">|</span><span class="w"> </span>RAFT<span class="w"> </span>TERM<span class="w"> </span><span class="p">|</span><span class="w"> </span>RAFT<span class="w"> </span>INDEX<span class="w"> </span><span class="p">|</span><span class="w"> </span>RAFT<span class="w"> </span>APPLIED<span class="w"> </span>INDEX<span class="w"> </span><span class="p">|</span><span class="w"> </span>ERRORS<span class="w"> </span><span class="p">|</span>
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+<span class="p">|</span><span class="w"> </span>https://127.0.0.1:2379<span class="w"> </span><span class="p">|</span><span class="w"> </span>4e30a295f2c3c1a4<span class="w"> </span><span class="p">|</span><span class="w">   </span><span class="m">3</span>.5.0<span class="w"> </span><span class="p">|</span><span class="w">  </span><span class="m">8</span>.1<span class="w"> </span>MB<span class="w"> </span><span class="p">|</span><span class="w">      </span><span class="nb">true</span><span class="w"> </span><span class="p">|</span><span class="w">      </span><span class="nb">false</span><span class="w"> </span><span class="p">|</span><span class="w">         </span><span class="m">3</span><span class="w"> </span><span class="p">|</span><span class="w">       </span><span class="m">7903</span><span class="w"> </span><span class="p">|</span><span class="w">               </span><span class="m">7903</span><span class="w"> </span><span class="p">|</span><span class="w">        </span><span class="p">|</span>
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+</code></pre></div>
+</details>
+<h2 id="exercise-2-understand-how-to-monitor-applications">Exercise 2 - Understand how to monitor applications</h2>
+<ol>
+<li>Deploy the following manifest: <a href="https://raw.githubusercontent.com/kubernetes/website/master/content/en/examples/debug/counter-pod.yaml">counter-pod.yaml</a></li>
+<li>Acquire the logs from this pod - what do they mention?</li>
+</ol>
+<details class="answer">
+<summary>Answer</summary>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>counter
+<span class="m">0</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:08<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">1</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:09<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">2</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:10<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">3</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:11<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">4</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:12<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">5</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:13<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">6</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:14<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">7</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:15<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">8</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:16<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+<span class="m">9</span>:<span class="w"> </span>Mon<span class="w"> </span>Dec<span class="w">  </span><span class="m">9</span><span class="w"> </span><span class="m">13</span>:15:17<span class="w"> </span>UTC<span class="w"> </span><span class="m">2024</span>
+</code></pre></div>
+</details>
+<h2 id="exercise-3-troubleshoot-application-failure">Exercise 3 - Troubleshoot application failure</h2>
+<ol>
+<li>Deploy the following manifest: <a href="https://raw.githubusercontent.com/David-VTUK/CKAExampleYaml/master/brokenpod.yaml">brokenpod.yaml</a>. It will create a Pod named <code>nginx-pod</code>. Determine why this Pod will not enter <code>running</code> state by using <code>kubectl</code></li>
+</ol>
+<details class="answer">
+<summary>Answer</summary>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>nginx-pod
+..
+<span class="w">  </span>Normal<span class="w">   </span>BackOff<span class="w">    </span>4m55s<span class="w"> </span><span class="o">(</span>x7<span class="w"> </span>over<span class="w"> </span>6m56s<span class="o">)</span><span class="w">  </span>kubelet<span class="w">            </span>Back-off<span class="w"> </span>pulling<span class="w"> </span>image<span class="w"> </span><span class="s2">&quot;nginx:invalidversion&quot;</span>
+..
+</code></pre></div>
+</details>
+<h2 id="exercise-4-troubleshoot-networking">Exercise 4 - Troubleshoot networking</h2>
+<ol>
+<li>Deploy the following manifest: <code>https://raw.githubusercontent.com/David-VTUK/CKAExampleYaml/master/nginx-svc-and-deployment-broken.yaml</code>, It will create <code>deployment</code> and <code>service</code> objects. Identify the DNS name of this service.</li>
+<li>Test resolution of this DNS record:</li>
+<li>Create a Pod that has <code>nslookup</code> installed. ie: <code>kubectl apply -f https://k8s.io/examples/admin/dns/dnsutils.yaml</code></li>
+<li>Test sending traffic to this service</li>
+<li>Create a Pod that has <code>curl</code> installed. ie: <code>kubectl run curl --image=radial/busyboxplus:curl -i --tty</code> - Why does it fail?</li>
+<li>Rectify the identified error in step 3</li>
+</ol>
+<details class="answer">
+<summary>Answer</summary>
+<div class="highlight"><pre><span></span><code>nginx-service.default.svc.cluster.local
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>https://k8s.io/examples/admin/dns/dnsutils.yaml
+kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>dnsutils<span class="w"> </span>sh
+/<span class="w"> </span><span class="c1"># nslookup nginx-service.default.svc.cluster.local</span>
+Server:<span class="w"> </span><span class="m">10</span>.96.0.10
+Address:<span class="w"> </span><span class="m">10</span>.96.0.10#53
+
+Name:<span class="w"> </span>nginx-service.default.svc.cluster.local
+Address:<span class="w"> </span><span class="m">10</span>.99.41.254
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>curl<span class="w"> </span>--image<span class="o">=</span>radial/busyboxplus:curl<span class="w"> </span>-i<span class="w"> </span>--tty
+If<span class="w"> </span>you<span class="w"> </span>don<span class="err">&#39;</span>t<span class="w"> </span>see<span class="w"> </span>a<span class="w"> </span><span class="nb">command</span><span class="w"> </span>prompt,<span class="w"> </span>try<span class="w"> </span>pressing<span class="w"> </span>enter.
+<span class="o">[</span><span class="w"> </span>root@curl:/<span class="w"> </span><span class="o">]</span>$<span class="w"> </span>curl<span class="w"> </span>nginx-service.default.svc.cluster.local
+curl:<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>connect<span class="w"> </span>to<span class="w"> </span>nginx-service.default.svc.cluster.local<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>:<span class="w"> </span>Connection<span class="w"> </span>refused
+</code></pre></div>
+<p>Check service:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>service<span class="w"> </span>nginx-service
+Name:<span class="w">              </span>nginx-service
+Namespace:<span class="w">         </span>default
+Labels:<span class="w">            </span>&lt;none&gt;
+Annotations:<span class="w">       </span>&lt;none&gt;
+Selector:<span class="w">          </span><span class="nv">app</span><span class="o">=</span>nginx
+Type:<span class="w">              </span>ClusterIP
+IP<span class="w"> </span>Families:<span class="w">       </span>&lt;none&gt;
+IP:<span class="w">                </span><span class="m">10</span>.99.41.254
+IPs:<span class="w">               </span><span class="m">10</span>.99.41.254
+Port:<span class="w">              </span>&lt;unset&gt;<span class="w">  </span><span class="m">80</span>/TCP
+TargetPort:<span class="w">        </span><span class="m">8080</span>/TCP
+Endpoints:<span class="w">         </span><span class="m">10</span>.244.1.18:8080,10.244.1.19:8080,10.244.1.20:8080
+Session<span class="w"> </span>Affinity:<span class="w">  </span>None
+Events:<span class="w">            </span>&lt;none&gt;
+</code></pre></div>
+<p>Note:</p>
+<ul>
+<li>Service is listening on port 80</li>
+<li>Service has a endpoint list, with target port of 8080</li>
+<li>Test <code>curl</code> directly against pod:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span><span class="m">10</span>.244.1.18:8080
+curl:<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>connect<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.244.1.18<span class="w"> </span>port<span class="w"> </span><span class="m">8080</span>:<span class="w"> </span>Connection<span class="w"> </span>refused
+</code></pre></div>
+<p>Port 8080 isn't listening, check the pod config:</p>
+<p><div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>po<span class="w"> </span>nginx-deployment-5d59d67564-bk9xb<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;port:&quot;</span>
+<span class="w">    </span>Port:<span class="w">           </span><span class="m">80</span>/TCP
+</code></pre></div>
+The service is trying to forward traffic to port 8080 on the container, but the container is only listening on port 80. Reconfigure the <code>service</code> object, ie:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>edit<span class="w"> </span>service<span class="w"> </span>nginx-service
+Replace<span class="w"> </span>targetPort:<span class="w"> </span><span class="m">8080</span><span class="w"> </span>with<span class="w"> </span>targetPort:<span class="w"> </span><span class="m">80</span>
+</code></pre></div>
+<p>Retest:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>nginx-service.default.svc.cluster.local
+&lt;!DOCTYPE<span class="w"> </span>html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome<span class="w"> </span>to<span class="w"> </span>nginx!&lt;/title&gt;
+</code></pre></div>
+</details>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../04-storage/" class="btn btn-neutral float-left" title="Part Four - Storage"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../04-storage/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
